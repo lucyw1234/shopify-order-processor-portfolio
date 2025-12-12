@@ -1,0 +1,31 @@
+PROJECT: SHOPIFY ORDER PROCESSOR & NOTIFICATION SYSTEM
+AUTHOR: Lucy Njuguna
+------------------------------------------------------
+
+WORKFLOW 1: ORDER LOGGING (Shopify -> Google Sheets)
+1. Trigger: Shopify (New Order)
+   - Setup: Listens for completed checkouts via Storefront API.
+2. Filter: Only continue if...
+   - Condition: Financial Status (Text) Exactly matches "paid".
+3. Action: Google Sheets (Create Row)
+   - Destination: "Shopify Order Tracker"
+   - Logs: Date, ID, Name, Email, Total.
+
+WORKFLOW 2: CUSTOMER CONFIRMATION (Sheets -> Gmail)
+1. Trigger: Google Sheets (New Row)
+2. Formatter: Text (Title Case)
+   - Purpose: Capitalizes customer name for professional greeting.
+3. Action: Gmail (Send Email)
+   - Template: "Order #{Order ID} Confirmed"
+
+WORKFLOW 3: HIGH-VALUE TEAM ALERT (Sheets -> Slack)
+1. Trigger: Google Sheets (New Row)
+2. Filter: Only continue if...
+   - Condition: Total Amount (Number) > 100.
+3. Formatter: Numbers (Format Currency)
+   - Purpose: Formats plain numbers (e.g., 150) into currency string ($150.00).
+4. Action: Slack (Channel Message)
+   - Message: "🚨 HIGH VALUE ORDER ALERT: [Amount] from [Customer]"
+
+------------------------------------------------------
+STATUS: All workflows tested & deployed.
